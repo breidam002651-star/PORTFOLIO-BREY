@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breyder Villadiego | Analista de Datos Junior</title>
+<meta name="description" content="Portafolio de Breyder Damian Villadiego Duarte: Business Intelligence y automatización de procesos.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#inicio" class="logo">BV<span>.</span></a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <nav id="menu">
+      <a href="#sobre-mi" data-i18n="nav_about"></a>
+      <a href="#proyectos" data-i18n="nav_projects"></a>
+      <a href="#stack" data-i18n="nav_stack"></a>
+      <a href="#contacto" data-i18n="nav_contact"></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="wrap">
+    <p class="mono kicker" data-i18n="hero_kicker"></p>
+    <h1>Breyder Damian<br>Villadiego Duarte</h1>
+    <p class="title" data-i18n="hero_title"></p>
+    <p class="lead" data-i18n="hero_sub"></p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos" data-i18n="cta_projects"></a>
+      <a class="btn ghost" href="https://wa.me/573219485863" target="_blank" rel="noopener" data-i18n="cta_wa"></a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" class="sec">
+  <div class="wrap about">
+    <div>
+      <h2 data-i18n="about_h"></h2>
+      <p data-i18n="about_p1"></p>
+      <p data-i18n="about_p2"></p>
+    </div>
+    <aside class="card static">
+      <h3 class="mono" data-i18n="lang_h"></h3>
+      <ul class="plain">
+        <li><b data-i18n="lang_es"></b><span data-i18n="lang_es_l"></span></li>
+        <li><b data-i18n="lang_en"></b><span data-i18n="lang_en_l"></span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="proyectos" class="sec alt">
+  <div class="wrap">
+    <h2 data-i18n="proj_h"></h2>
+    <div class="grid3" id="projects"></div>
+  </div>
+</section>
+
+<section id="stack" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="stack_h"></h2>
+    <div class="grid2" id="stackGrid"></div>
+  </div>
+</section>
+
+<section id="contacto" class="sec alt">
+  <div class="wrap contact">
+    <h2 data-i18n="contact_h"></h2>
+    <p class="lead" data-i18n="contact_p"></p>
+    <ul class="links">
+      <li><span class="mono">WhatsApp</span><a href="https://wa.me/573219485863" target="_blank" rel="noopener">+57 321 948 5863</a></li>
+      <li><span class="mono" data-i18n="mail_l"></span><a href="mailto:breidam002651@gmail.com">breidam002651@gmail.com</a>
+        <button class="btn mini" id="copyMail" data-i18n="copy"></button></li>
+      <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/breyder" target="_blank" rel="noopener">linkedin.com/in/breyder</a></li>
+      <li><span class="mono">GitHub</span><a href="https://github.com/breidam002651-star" target="_blank" rel="noopener">github.com/breidam002651-star</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span id="yr"></span> Breyder Damian Villadiego Duarte</span>
+    <span class="mono">Bogotá, Colombia</span>
+  </div>
+</footer>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <button class="close" id="mClose" aria-label="Close">&times;</button>
+  <h3 id="mTitle"></h3>
+  <p id="mDesc"></p>
+  <h4 class="mono" data-i18n="m_approach"></h4>
+  <ul id="mList"></ul>
+  <h4 class="mono">Stack</h4>
+  <div class="tags" id="mStack"></div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
