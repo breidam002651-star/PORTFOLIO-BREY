@@ -3,15 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Breyder Villadiego | Analista de Datos Junior</title>
-<meta name="description" content="Portafolio de Breyder Damian Villadiego Duarte: Business Intelligence y automatización de procesos.">
+<title>Breyder Villadiego | Analista de Datos & Automatización</title>
+<meta name="description" content="Portafolio de Breyder Damian Villadiego Duarte — Business Intelligence, automatización de procesos y optimización operativa con datos.">
 <meta name="theme-color" content="#0a0e17">
+<meta property="og:title" content="Breyder Villadiego | Data Analyst & Process Automation">
+<meta property="og:description" content="Transformo datos en decisiones de negocio y elimino cuellos de botella operativos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-brey.vercel.app">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Scroll progress -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <header class="nav">
   <div class="wrap nav-in">
     <a href="#inicio" class="logo">BV<span>.</span></a>
@@ -38,6 +45,7 @@
     <div class="cta">
       <a class="btn primary" href="#proyectos" data-i18n="cta_projects"></a>
       <a class="btn ghost" href="https://wa.me/573219485863" target="_blank" rel="noopener" data-i18n="cta_wa"></a>
+      <button class="btn ghost" id="btnCV" data-i18n="cta_cv"></button>
     </div>
   </div>
 </section>
@@ -48,6 +56,7 @@
       <h2 data-i18n="about_h"></h2>
       <p data-i18n="about_p1"></p>
       <p data-i18n="about_p2"></p>
+      <div class="impact" id="impactBadges"></div>
     </div>
     <aside class="card static">
       <h3 class="mono" data-i18n="lang_h"></h3>
@@ -77,7 +86,7 @@
   <div class="wrap contact">
     <h2 data-i18n="contact_h"></h2>
     <p class="lead" data-i18n="contact_p"></p>
-    <ul class="links">
+    <ul class="links" id="contactLinks">
       <li><span class="mono">WhatsApp</span><a href="https://wa.me/573219485863" target="_blank" rel="noopener">+57 321 948 5863</a></li>
       <li><span class="mono" data-i18n="mail_l"></span><a href="mailto:breidam002651@gmail.com">breidam002651@gmail.com</a>
         <button class="btn mini" id="copyMail" data-i18n="copy"></button></li>
@@ -89,12 +98,22 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <span>© <span id="yr"></span> Breyder Damian Villadiego Duarte</span>
-    <span class="mono">Bogotá, Colombia</span>
+  <div class="wrap foot-in">
+    <div class="foot-left">
+      <span>© <span id="yr"></span> Breyder Damian Villadiego Duarte</span>
+      <span class="mono muted">Bogotá, Colombia</span>
+    </div>
+    <div class="foot-right">
+      <div class="stats mono" id="statsBox" title="Visitas y engagement">
+        <span id="visitCount">—</span> <span data-i18n="stats_visits"></span>
+        · <span id="scrollCount">—</span>% <span data-i18n="stats_scroll"></span>
+      </div>
+      <button class="btn mini admin-btn" id="adminBtn" aria-label="Admin">⚙</button>
+    </div>
   </div>
 </footer>
 
+<!-- Project modal -->
 <dialog id="modal" aria-labelledby="mTitle">
   <button class="close" id="mClose" aria-label="Close">&times;</button>
   <h3 id="mTitle"></h3>
@@ -103,6 +122,76 @@
   <ul id="mList"></ul>
   <h4 class="mono">Stack</h4>
   <div class="tags" id="mStack"></div>
+  <div id="mLinks" class="m-links"></div>
+</dialog>
+
+<!-- Admin modal -->
+<dialog id="adminModal" class="admin-dialog">
+  <button class="close" id="adminClose" aria-label="Close">&times;</button>
+  <div id="adminLogin">
+    <h3 class="mono">Admin</h3>
+    <p class="muted">Acceso restringido</p>
+    <input type="password" id="adminPass" placeholder="Contraseña" autocomplete="current-password">
+    <button class="btn primary" id="adminLoginBtn">Entrar</button>
+  </div>
+  <div id="adminPanel" hidden>
+    <h3 class="mono">Panel de control</h3>
+    <div class="admin-tabs">
+      <button class="tab on" data-tab="projects">Proyectos</button>
+      <button class="tab" data-tab="skills">Skills</button>
+      <button class="tab" data-tab="stats">Stats</button>
+      <button class="tab" data-tab="cv">CV ATS</button>
+    </div>
+
+    <div class="tab-panel" id="tab-projects">
+      <h4>Proyectos</h4>
+      <div id="adminProjectList"></div>
+      <button class="btn ghost" id="addProjectBtn">+ Nuevo proyecto</button>
+      <div id="projectForm" class="admin-form" hidden>
+        <input id="pf-title-es" placeholder="Título (ES)">
+        <input id="pf-title-en" placeholder="Title (EN)">
+        <textarea id="pf-desc-es" placeholder="Descripción (ES)" rows="3"></textarea>
+        <textarea id="pf-desc-en" placeholder="Description (EN)" rows="3"></textarea>
+        <input id="pf-bullets-es" placeholder="Alcance ES (separar con | )">
+        <input id="pf-bullets-en" placeholder="Scope EN (separate with | )">
+        <input id="pf-stack" placeholder="Stack (coma separada)">
+        <input id="pf-link" placeholder="Link repo/demo (opcional)">
+        <div class="form-actions">
+          <button class="btn primary" id="saveProjectBtn">Guardar</button>
+          <button class="btn ghost" id="cancelProjectBtn">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-skills" hidden>
+      <h4>Skills / Stack</h4>
+      <div id="adminSkillList"></div>
+      <p class="muted small">Edita los items de cada categoría (coma separada). Marca "learning" si aplica.</p>
+      <button class="btn primary" id="saveSkillsBtn">Guardar skills</button>
+    </div>
+
+    <div class="tab-panel" id="tab-stats" hidden>
+      <h4>Estadísticas del sitio</h4>
+      <div class="stats-card">
+        <div><span class="big" id="adminVisits">—</span><br><span class="muted">Visitas totales</span></div>
+        <div><span class="big" id="adminScrolls">—</span><br><span class="muted">% scroll profundo</span></div>
+      </div>
+      <p class="muted small">Los datos se actualizan en tiempo real desde el contador público.</p>
+    </div>
+
+    <div class="tab-panel" id="tab-cv" hidden>
+      <h4>Generar CV ATS</h4>
+      <p class="muted">Genera un CV limpio en texto plano optimizado para sistemas ATS a partir del contenido actual del portafolio.</p>
+      <button class="btn primary" id="genCVBtn">Descargar CV (.txt)</button>
+      <button class="btn ghost" id="genCVPreview">Vista previa</button>
+      <pre id="cvPreview" class="cv-preview" hidden></pre>
+    </div>
+
+    <div class="admin-footer">
+      <button class="btn ghost" id="exportDataBtn">Exportar JSON (para commit)</button>
+      <button class="btn mini" id="logoutBtn">Salir</button>
+    </div>
+  </div>
 </dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
